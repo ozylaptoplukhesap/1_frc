@@ -197,7 +197,7 @@ public class RobotContainer {
      *    RB              -> Hub yonune donus hizalama (basili tut, Auto-Aim)
      *    RT              -> ATIS! (Shooter+Feeder+Hood+Hopper)
      *    LB              -> Turbo (basili tut = max hiz, basilmiyorken %60)
-     *    LT              -> FULL INTAKE (Kol asagi indir + Roller calistir)
+     *    LT              -> FULL INTAKE (IntakeCommand: Arm + Roller birlikte)
      *
      *  D-PAD (POV):
      *    Up              -> Climb Yukari (Uzat)
@@ -338,13 +338,12 @@ public class RobotContainer {
             Commands.startEnd(() -> hopper.reverse(), () -> hopper.stop(), hopper));
 
         // ==================================================================
-        // LT -> INTAKE: Sadece Roller calistir (Arm sabit kalir)
+        // LT -> FULL INTAKE: Kol asagi + Roller calistir
+        // IntakeCommand kullaniliyor (arm + roller require eder)
+        // Drivetrain'e DOKUNMAZ - sadece intake subsystem'leri kullanir
         // ==================================================================
         joystick.leftTrigger(0.5).whileTrue(
-            Commands.startEnd(
-                () -> intakeRoller.run(),
-                () -> intakeRoller.stop(),
-                intakeRoller));
+            new IntakeCommand(intakeArm, intakeRoller));
 
         // ==================================================================
         // Start -> SERVO TEST (basili tut = MAX, birak = DEFAULT)
